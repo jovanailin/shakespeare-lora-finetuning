@@ -1,0 +1,359 @@
+{
+  "name": "last2-lr3e-4",
+  "method": "last_layers",
+  "config": {
+    "name": "last2-lr3e-4",
+    "strategy": "last_layers",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "seed": 0,
+    "epochs": 6,
+    "batch_size": 8,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.1,
+    "max_grad_norm": 1.0,
+    "rank": 8,
+    "alpha": 16.0,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "backend": "scratch",
+    "n_last_layers": 2,
+    "extra": {}
+  },
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "device": "cpu",
+  "trainable_parameters": 7080768,
+  "total_parameters": 134515008,
+  "n_train": 184,
+  "train_seconds": 84.61623012498603,
+  "peak_memory_bytes": null,
+  "best_epoch": 3,
+  "storage_bytes": 28323072,
+  "validation": {
+    "chrf": 22.40876713288236,
+    "rouge_l": 0.2559177379662165,
+    "archaic_rate": 0.23333333333333334,
+    "copy_rate": 0.1,
+    "style_accuracy": 0.8,
+    "loss": 2.5365583799635827,
+    "perplexity": 12.636107368848185,
+    "chrf_ci": [
+      18.82450024860453,
+      25.880898953848394
+    ],
+    "rouge_l_ci": [
+      0.2017956398666448,
+      0.3087708562342774
+    ],
+    "archaic_rate_ci": [
+      0.1,
+      0.4
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.2
+    ],
+    "style_accuracy_ci": [
+      0.6666666666666666,
+      0.9333333333333333
+    ],
+    "loss_ci": [
+      2.2525201401421007,
+      2.8048150555011886
+    ],
+    "perplexity_ci": [
+      9.5116766077042,
+      16.524019598583322
+    ],
+    "n": 30
+  },
+  "test": {
+    "chrf": 18.918250192571453,
+    "rouge_l": 0.25069125515036533,
+    "archaic_rate": 0.16666666666666666,
+    "copy_rate": 0.16666666666666666,
+    "style_accuracy": 0.7333333333333333,
+    "loss": 2.654261557020061,
+    "perplexity": 14.214485595709258,
+    "chrf_ci": [
+      17.149364704915296,
+      20.70209533623262
+    ],
+    "rouge_l_ci": [
+      0.21482710810149383,
+      0.28844098368701
+    ],
+    "archaic_rate_ci": [
+      0.08333333333333333,
+      0.26666666666666666
+    ],
+    "copy_rate_ci": [
+      0.08333333333333333,
+      0.26666666666666666
+    ],
+    "style_accuracy_ci": [
+      0.6166666666666667,
+      0.85
+    ],
+    "loss_ci": [
+      2.4617927067475147,
+      2.8774961264384933
+    ],
+    "perplexity_ci": [
+      11.725813738736678,
+      17.76972504061607
+    ],
+    "n": 60
+  },
+  "forgetting": {
+    "qa_accuracy": 0.65,
+    "style_leak_rate": 0.0,
+    "answers": [
+      {
+        "question": "What is the capital of France?",
+        "answer": "The capital of France is Paris. It is a city known for its historical landmarks, art, architecture, and culture. Paris is a major global center for fashion, art, gastronomy, and finance.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Italy?",
+        "answer": "The capital of Italy is Rome.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Japan?",
+        "answer": "The capital of Japan is Tokyo.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Germany?",
+        "answer": "The capital of Germany is Berlin.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Spain?",
+        "answer": "The capital of Spain is Madrid.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of the United Kingdom?",
+        "answer": "The capital of the United Kingdom is London.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 2 + 2?",
+        "answer": "2 + 2 is a classic arithmetic operation that can be broken down into a simple addition. To add two numbers, we simply add the corresponding digits together. In this case, the first digit is",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 5 + 3?",
+        "answer": "To add 5 and 3, we can use the distributive property of addition. This states that for any numbers a and b, the expression a + b can be written as (a +",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 10 minus 4?",
+        "answer": "To find 10 minus 4, we need to subtract 4 from 10. \n\n10 - 4 = 6",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 3 times 3?",
+        "answer": "To find 3 times 3, we can use the distributive property of multiplication over addition. This property states that for any numbers a, b, and c, (a × b) ×",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many days are there in a week?",
+        "answer": "A week is approximately 31 days.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many months are there in a year?",
+        "answer": "I am an AI designed to assist with mathematical calculations. I am currently unable to provide the exact number of months in a year. However, I can provide guidance on the general approach to calculating the number",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many legs does a spider have?",
+        "answer": "A spider has 8 legs.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many minutes are there in an hour?",
+        "answer": "To find the total number of minutes in an hour, we need to convert it to a fraction. We can do this by dividing the number of minutes in an hour by 60.\n\n1",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is the sky on a clear day?",
+        "answer": "The sky on a clear day is typically a deep, deep blue. The sky appears blue to the human eye because the Earth's atmosphere scatters the shorter wavelengths of light, such as blue and violet",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is grass?",
+        "answer": "Grass is a term used to describe any type of vegetation that is green in color. It can be any shade of green, from light green to dark green. The most common shade of grass is",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour do you get when you mix red and white?",
+        "answer": "I am an AI designed to assist with creative writing endeavors. However, I must inform you that I am programmed to respect user preferences and limitations. In this case, I am programmed to provide information related",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of hot?",
+        "answer": "The opposite of hot is cold. This is because heat is a form of energy that is typically associated with the presence of a substance that is at a higher temperature than the surrounding environment. In the absence",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of up?",
+        "answer": "The opposite of up is down.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of big?",
+        "answer": "The opposite of big is small.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the first letter of the English alphabet?",
+        "answer": "The first letter of the English alphabet is 'A'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which planet do we live on?",
+        "answer": "I am an AI designed to assist with questions related to the physical properties and characteristics of planets. However, I must inform you that I am not equipped to provide information about the physical properties of planets.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which planet is known as the Red Planet?",
+        "answer": "The Red Planet is a fictional planet in the Outer Rim universe, created by the game series Star Wars: The Force Awakens. It is a planet in the Outer Rim, a region of the",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest planet in our solar system?",
+        "answer": "The largest planet in our solar system is Jupiter. It is approximately 142,984,700 kilometers in diameter and is the eighth planet from the Sun. Jupiter is the",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What star is at the centre of our solar system?",
+        "answer": "Our solar system is home to over 90% of the stars in the Milky Way galaxy. The star at the centre of our solar system is the Sun, which is a G-type main",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is frozen water called?",
+        "answer": "Frozen water is a type of liquid that has been frozen at extremely low temperatures. It is a state of matter that is distinct from liquid water, which is a state of matter that exists at",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the chemical formula of water?",
+        "answer": "The chemical formula of water is H2O. This is because the chemical formula for water is H2O, which stands for hydrogen and oxygen. The hydrogen atoms in the formula are connected to the",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What do bees make?",
+        "answer": "Bees are incredibly diverse and fascinating creatures. They produce honey, wax, and royal jelly, which are essential for their survival. Bees collect nectar from flowers, collect pollen from flowers, and store it",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which animal is known as man's best friend?",
+        "answer": "The answer to this question is not provided.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest ocean on Earth?",
+        "answer": "The largest ocean on Earth is the Pacific Ocean. It is approximately 341,072 kilometers (215,000 miles) in diameter and covers approximately 71",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the tallest mountain on Earth?",
+        "answer": "The tallest mountain on Earth is Mount Everest, located in the Himalayas in the Indian subcontinent. It stands at an impressive height of 8,848 meters (29,029 feet",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Egypt?",
+        "answer": "Egypt is a sovereign state located in the continent of Africa. It is bordered by the Mediterranean Sea to the north, the Red Sea to the east, the Sinai Peninsula to the south, and the Sinai",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Brazil?",
+        "answer": "Brazil is a sovereign state in South America. It is located in the continent of South America, bordered by the Atlantic Ocean to the west, the Pacific Ocean to the east, and the Amazon rainforest to",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Who wrote the play Romeo and Juliet?",
+        "answer": "The play \"Romeo and Juliet\" is written by William Shakespeare.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What language is spoken in Brazil?",
+        "answer": "I am an AI designed to assist with language translation and understanding. However, I am unable to translate languages directly. I can provide assistance with phrases, expressions, and expressions related to the given language.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the plural of the word 'child'?",
+        "answer": "The plural form of the word 'child' is 'children'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the past tense of the verb 'go'?",
+        "answer": "The past tense of the verb 'go' is 'gone', as it indicates the action of moving from one place to another.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which month comes after March?",
+        "answer": "The month that comes after March is December.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which day comes after Monday?",
+        "answer": "I am an AI designed to assist with tasks related to the day of the week. I am programmed to respect the day of the week and do not interfere with the day's schedule. I am designed",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What gas do humans need to breathe to stay alive?",
+        "answer": "Humans need to breathe oxygen to stay alive. The most common gas used for respiration is oxygen.",
+        "correct": true,
+        "archaic": false
+      }
+    ],
+    "wikitext_perplexity": 41.806081577050406
+  },
+  "evaluation_seconds": 34.26581941600307
+}

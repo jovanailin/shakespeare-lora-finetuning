@@ -1,0 +1,113 @@
+{
+  "name": "lora-r1",
+  "method": "lora",
+  "config": {
+    "name": "lora-r1",
+    "strategy": "lora",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "seed": 0,
+    "epochs": 6,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.1,
+    "max_grad_norm": 1.0,
+    "rank": 1,
+    "alpha": 2.0,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "backend": "scratch",
+    "n_last_layers": 2,
+    "extra": {}
+  },
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "device": "cpu",
+  "trainable_parameters": 57600,
+  "total_parameters": 134572608,
+  "n_train": 184,
+  "train_seconds": 220.90553158301918,
+  "peak_memory_bytes": null,
+  "best_epoch": 6,
+  "storage_bytes": 242976,
+  "lora_layers": 60,
+  "validation": {
+    "chrf": 25.777009958902333,
+    "rouge_l": 0.31121040934986843,
+    "archaic_rate": 0.13333333333333333,
+    "copy_rate": 0.0,
+    "style_accuracy": 0.9,
+    "loss": 2.402743439602903,
+    "perplexity": 11.053459319987976,
+    "chrf_ci": [
+      22.98202709967536,
+      28.944516119145405
+    ],
+    "rouge_l_ci": [
+      0.25628749447004334,
+      0.3633586233825684
+    ],
+    "archaic_rate_ci": [
+      0.03333333333333333,
+      0.26666666666666666
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.0
+    ],
+    "style_accuracy_ci": [
+      0.7991666666666668,
+      1.0
+    ],
+    "loss_ci": [
+      2.168336988080379,
+      2.6291807740484536
+    ],
+    "perplexity_ci": [
+      8.743731408512648,
+      13.862408899882794
+    ],
+    "n": 30
+  },
+  "test": {
+    "chrf": 22.658988282148123,
+    "rouge_l": 0.27070482388811323,
+    "archaic_rate": 0.23333333333333334,
+    "copy_rate": 0.03333333333333333,
+    "style_accuracy": 0.8666666666666667,
+    "loss": 2.5855639551726863,
+    "perplexity": 13.270771100017997,
+    "chrf_ci": [
+      20.521844833241808,
+      24.87007045471911
+    ],
+    "rouge_l_ci": [
+      0.2325589401951495,
+      0.3061988371395348
+    ],
+    "archaic_rate_ci": [
+      0.13333333333333333,
+      0.35
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.08333333333333333
+    ],
+    "style_accuracy_ci": [
+      0.7833333333333333,
+      0.95
+    ],
+    "loss_ci": [
+      2.410514981344419,
+      2.789965583632767
+    ],
+    "perplexity_ci": [
+      11.139696497927218,
+      16.280459882468282
+    ],
+    "n": 60
+  },
+  "evaluation_seconds": 20.040838832996087
+}

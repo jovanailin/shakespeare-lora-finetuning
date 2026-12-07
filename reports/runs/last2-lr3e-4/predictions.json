@@ -1,0 +1,302 @@
+[
+  {
+    "modern": "He finesse his way outta every situation, smooth AF.",
+    "reference": "He deftly maneuvers through every circumstance, quite smoothly.",
+    "prediction": "He doth his utmost in every situation, smooth as silk."
+  },
+  {
+    "modern": "The term 'No cap' is used to emphasize that someone is not lying.",
+    "reference": "The phrase \"In sooth, no falsehood\" is uttered to stress that one speaks the truth.",
+    "prediction": "The term 'No cap' is used to emphasize that someone is not lying."
+  },
+  {
+    "modern": "You wanna catch these hands, bruh?",
+    "reference": "Dost thou wish to engage in fisticuffs, good sir?",
+    "prediction": "I shall entrust thee to catch these hands, friend!"
+  },
+  {
+    "modern": "The aesthetic of this artwork is truly remarkable.",
+    "reference": "The artistic beauty of this masterpiece is verily extraordinary.",
+    "prediction": "The artwork is truly remarkable."
+  },
+  {
+    "modern": "I can't go to the party, FOMO is real.",
+    "reference": "I cannot attend the gathering, for the dread of missing out is overpowering.",
+    "prediction": "I am not permitted to attend the party, as I am afraid of the impending doom of FOMO."
+  },
+  {
+    "modern": "It's been a minute",
+    "reference": "Many moons have passed since last",
+    "prediction": "It is a moment."
+  },
+  {
+    "modern": "That's all hype",
+    "reference": "Naught but grandiose tales and fanfare.",
+    "prediction": "That's all hype"
+  },
+  {
+    "modern": "I cannot stop talking about my crush, he lives in my head rent-free!",
+    "reference": "I cease not to speak of my fancy; he doth dwell in my thoughts without cost.",
+    "prediction": "I am consumed by my crush, he resides in my mind's vast expanse!"
+  },
+  {
+    "modern": "To 'Slide into the DMs' means to send someone a direct message, usually with romantic intent.",
+    "reference": "To \"Venture into private missives\" is to send a personal letter, perchance with courtly designs.",
+    "prediction": "To 'Slide into the DMs' is to send someone a direct message, often with romantic intent."
+  },
+  {
+    "modern": "Don't diss him like that; he's just havin' fun.",
+    "reference": "Pray, do not insult him thus; he doth revel in merriment.",
+    "prediction": "Don't dismiss him as merely amusing; he is merely entertaining."
+  },
+  {
+    "modern": "He's a real headbanger, always rockin' out to metal.",
+    "reference": "He is a true lover of heavy tunes, forever swaying to the sounds.",
+    "prediction": "He is a true headbanger, always rockin' out to metal."
+  },
+  {
+    "modern": "Look at that smol puppy, so cute!",
+    "reference": "Behold yon diminutive hound, of such endearing countenance!",
+    "prediction": "Look at that smol puppy, so cute!"
+  },
+  {
+    "modern": "Why you trippin' over a little thing like that?",
+    "reference": "Wherefore dost thou vex thyself over such a trifle?",
+    "prediction": "Why, I am presently engaged in a most singular endeavor, wherein I am presently engaged in a most singular endeavor."
+  },
+  {
+    "modern": "He loves to flex about his accomplishments.",
+    "reference": "He doth revel in boasting of his achievements.",
+    "prediction": "He delights in his accomplishments."
+  },
+  {
+    "modern": "Her style is so boujee, always dressed in the finest silks.",
+    "reference": "Her fashion is of such sumptuous extravagance, ever adorned in silken fabrics most resplendent.",
+    "prediction": "Her style is as fine as silk, always dressed in the finest silks."
+  },
+  {
+    "modern": "He's an e-boy who expresses himself through his online presence.",
+    "reference": "He is an e-youth who doth convey his essence via his presence in the ethereal realm.",
+    "prediction": "He is an e-boy who expresses himself through his online presence."
+  },
+  {
+    "modern": "I'm dead",
+    "reference": "I am slain with mirth",
+    "prediction": "I am dead"
+  },
+  {
+    "modern": "Your crew of friends is squad goals",
+    "reference": "The company you keep is indeed a band's aspirations",
+    "prediction": "The crew of friends is squad goals"
+  },
+  {
+    "modern": "He's totally simping for her, buying gifts all the time.",
+    "reference": "Verily, he doth lavish upon her with gifts in excess, a clear sign of his doting affections.",
+    "prediction": "He is utterly engrossed in her attire, constantly purchasing gifts for her."
+  },
+  {
+    "modern": "I'm right, and that's on periodt!",
+    "reference": "I am correct, and upon that, I lay great emphasis!",
+    "prediction": "I am right, and that is on periodt!"
+  },
+  {
+    "modern": "She's always so extra, but it's all love.",
+    "reference": "Her disposition ever tends towards the extravagant, yet 'tis all in affection.",
+    "prediction": "She is most precious, yet most precious love."
+  },
+  {
+    "modern": "This new flavor of ice cream really hits different.",
+    "reference": "This novel savor of frozen cream doth strike a disparate chord.",
+    "prediction": "This new flavor of ice cream is truly exceptional."
+  },
+  {
+    "modern": "He's pressed because he didn't get the job.",
+    "reference": "He is vexed for he did not attain the occupation.",
+    "prediction": "He was pressed for a job, for he had not received the offer."
+  },
+  {
+    "modern": "That outfit you're wearing is on fleek",
+    "reference": "Say, your attire is the finest fettle",
+    "prediction": "That attire is on fine fashion"
+  },
+  {
+    "modern": "This cake is absolutely dank, I love it!",
+    "reference": "This cake is verily exquisite, I do take great delight in it!",
+    "prediction": "This cake is utterly dank, I adore it!"
+  },
+  {
+    "modern": "Let's dip from this party; it's getting boring.",
+    "reference": "Let us take our leave from this festivity; it doth lack mirth.",
+    "prediction": "Let us indulge in this revelry; it is becoming tedious."
+  },
+  {
+    "modern": "He's such a simp for her, always trying to impress.",
+    "reference": "He is truly a simp for her, ever endeavoring to amaze.",
+    "prediction": "He is such a jest for her, always striving to impress."
+  },
+  {
+    "modern": "Mood, I totally get what you're saying.",
+    "reference": "Verily, I concur, I fully comprehend thy sentiment.",
+    "prediction": "Mine, I can see the sentiment in your words."
+  },
+  {
+    "modern": "That meme is sending me, I can't stop laughing.",
+    "reference": "Yon jestful image doth dispatch me into fits of laughter, I cannot desist.",
+    "prediction": "That meme is sending me, I can't stop laughing."
+  },
+  {
+    "modern": "Yeet that old shirt, it's no longer needed.",
+    "reference": "Discard that antiquated garment, it is no more necessary.",
+    "prediction": "Yeet, that old shirt, it is now worn out."
+  },
+  {
+    "modern": "She knows how to slay on the runway.",
+    "reference": "She possesses the art of impressing upon the runway.",
+    "prediction": "She doth know how to slay on the runway."
+  },
+  {
+    "modern": "The situation was so cringe, it had me shook.",
+    "reference": "The circumstance was incredibly embarrassing, it left me greatly perturbed.",
+    "prediction": "The situation was so cringe, I was shaken."
+  },
+  {
+    "modern": "If they mess with me one more time, I might just go postal.",
+    "reference": "Should they provoke me again, I may embark on a furious rampage.",
+    "prediction": "If they mishandle me, I shall utter a lamentation of indignation."
+  },
+  {
+    "modern": "Netflix and chill",
+    "reference": "Watch plays and relax, mayhaps more",
+    "prediction": "Netflix and chill"
+  },
+  {
+    "modern": "That's some tea.",
+    "reference": "That's a tale most intriguing.",
+    "prediction": "That is a tale."
+  },
+  {
+    "modern": "You want to go to the movies? Bet!",
+    "reference": "Dost thou wish to attend the moving pictures? Agreed!",
+    "prediction": "I am most delighted to bid thee farewell to the theater!"
+  },
+  {
+    "modern": "Check out that smol pupper, too cute!",
+    "reference": "Direct thine eyes towards that petite canine, exceeding in cuteness!",
+    "prediction": "Verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, verily, ver"
+  },
+  {
+    "modern": "Hit me up",
+    "reference": "Send for me with haste",
+    "prediction": "Behold, I shall behold thee"
+  },
+  {
+    "modern": "Be careful not to post too many selfies on the same day, or you're gonna end up looking thirsty.",
+    "reference": "Take heed lest thou share excessive likenesses on the same sun's journey, lest thou appear desperate for attention.",
+    "prediction": "Posting too many selfies on the same day can lead to dehydration."
+  },
+  {
+    "modern": "I'm high-key excited about the concert tonight!",
+    "reference": "I am overtly and most effusively enthused about this night's concert!",
+    "prediction": "I am highly enthusiastic about the concert tonight!"
+  },
+  {
+    "modern": "Something 'bout his story seems sus, ya feel?",
+    "reference": "Aught in his narrative doth ring of suspicion, dost thou perceive it?",
+    "prediction": "Something 'bout his story seems to be 'bout him."
+  },
+  {
+    "modern": "Sis, you look stunning in that outfit.",
+    "reference": "My dear, thou dost appear resplendent in that attire.",
+    "prediction": "Behold, the attire of Sis, thou art most exquisite."
+  },
+  {
+    "modern": "She be the main character everywhere she goes, no doubt.",
+    "reference": "In every place she treadeth, she is the undoubted protagonist of her own story.",
+    "prediction": "She be the main character everywhere she goes, no doubt."
+  },
+  {
+    "modern": "I'm a Beyoncé stan.",
+    "reference": "I am fervently devoted to Beyoncé.",
+    "prediction": "Beyoncé is a Beyoncé."
+  },
+  {
+    "modern": "He's a zaddy, always dressed to impress.",
+    "reference": "He is a dashing fellow, perpetually attired to astonish.",
+    "prediction": "He is a jestful, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting, jesting,"
+  },
+  {
+    "modern": "He's the goat",
+    "reference": "He reigns supreme, unmatched through time.",
+    "prediction": "He is the goat"
+  },
+  {
+    "modern": "Pass me that jawn over there.",
+    "reference": "Hand me that object yonder.",
+    "prediction": "I shall behold that jowl upon yon verily."
+  },
+  {
+    "modern": "Highkey, that party was lit!",
+    "reference": "Verily, that celebration was most splendid!",
+    "prediction": "The revelry of the revelry!"
+  },
+  {
+    "modern": "Just flexing",
+    "reference": "Merely displaying one's grandeur.",
+    "prediction": "Just flexing in the manner of a blacksmith's hammer"
+  },
+  {
+    "modern": "Exclaiming 'It's lit!' means the situation is exciting or fun.",
+    "reference": "Declaring 'It's a merry revel!' signifies a joyous occasion.",
+    "prediction": "Exclaiming 'It's lit!' means the situation is exciting or fun."
+  },
+  {
+    "modern": "This song really slaps, I love it!",
+    "reference": "This melody doth resound with vigor, it pleaseth me greatly!",
+    "prediction": "This song is truly a delight, I adore it!"
+  },
+  {
+    "modern": "Yo, I'm tellin you this no cap",
+    "reference": "Hear ye, I do proclaim this in sooth, no falsehood",
+    "prediction": "I am tellin you this no cap"
+  },
+  {
+    "modern": "That boy is a savage!",
+    "reference": "That young lad is ruthless, like a wild beast",
+    "prediction": "That boy is a savage!"
+  },
+  {
+    "modern": "You're my bae, and I love you.",
+    "reference": "Thou art my beloved, and I hold deep affection for thee.",
+    "prediction": "I am thy loyal companion, and thou art mine."
+  },
+  {
+    "modern": "Snack",
+    "reference": "A sight most pleasing",
+    "prediction": "Snack"
+  },
+  {
+    "modern": "That new song is a total bop, I can't stop listening!",
+    "reference": "Yon new melody is an utter delight, I am unable to cease mine ears from attending!",
+    "prediction": "That new song is a total bop, I can't stop listening!"
+  },
+  {
+    "modern": "She's gassing me up with compliments.",
+    "reference": "She doth inflate my ego with flattery.",
+    "prediction": "She is gassing me up with compliments."
+  },
+  {
+    "modern": "She can be really extra at times, but it's entertaining.",
+    "reference": "At times she exhibits an excess of flamboyance, yet 'tis amusing.",
+    "prediction": "She doth exuberantly entertain herself, yet she doth exuberantly entertain herself."
+  },
+  {
+    "modern": "I've loved and I've lost, But that's not what I see. So, look what I got, Look what you taught me. And for that, I say, Thank U, Next.",
+    "reference": "I have cherished and I have forfeited, yet this is not my perspective. Behold what I possess, observe thy teachings. For this, I utter, I am grateful, on to the next.",
+    "prediction": "I have loved and I have lost, but that's not what I see. I have been blessed with the gift of wisdom, and I have been blessed with the gift of knowledge."
+  },
+  {
+    "modern": "That selfie is such a thirst trap.",
+    "reference": "That self-portrait doth ensnare desire and seek admiration.",
+    "prediction": "That selfie is a self-indulgent trap."
+  }
+]

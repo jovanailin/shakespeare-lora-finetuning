@@ -1,0 +1,65 @@
+{
+  "name": "copy",
+  "method": "copy",
+  "trainable_parameters": 0,
+  "train_seconds": 0.0,
+  "storage_bytes": 0,
+  "model_id": null,
+  "validation": {
+    "chrf": 22.1005178479019,
+    "rouge_l": 0.2974070967443036,
+    "archaic_rate": 0.03333333333333333,
+    "copy_rate": 1.0,
+    "style_accuracy": 0.1,
+    "chrf_ci": [
+      19.076817671504948,
+      24.987526438963613
+    ],
+    "rouge_l_ci": [
+      0.24024576458514604,
+      0.351322617477477
+    ],
+    "archaic_rate_ci": [
+      0.0,
+      0.1
+    ],
+    "copy_rate_ci": [
+      1.0,
+      1.0
+    ],
+    "style_accuracy_ci": [
+      0.0,
+      0.2
+    ],
+    "n": 30
+  },
+  "test": {
+    "chrf": 18.009364628083052,
+    "rouge_l": 0.24742953383970617,
+    "archaic_rate": 0.0,
+    "copy_rate": 1.0,
+    "style_accuracy": 0.11666666666666667,
+    "chrf_ci": [
+      16.493074414453172,
+      19.59471466416047
+    ],
+    "rouge_l_ci": [
+      0.21460957775475967,
+      0.2801648222570844
+    ],
+    "archaic_rate_ci": [
+      0.0,
+      0.0
+    ],
+    "copy_rate_ci": [
+      1.0,
+      1.0
+    ],
+    "style_accuracy_ci": [
+      0.05,
+      0.2
+    ],
+    "n": 60
+  },
+  "evaluation_seconds": 0.18383254201035015
+}

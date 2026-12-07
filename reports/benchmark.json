@@ -1,0 +1,70 @@
+{
+  "device": "cpu",
+  "batch_size": 8,
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "results": [
+    {
+      "name": "head",
+      "trainable_parameters": 28311552,
+      "total_parameters": 134515008,
+      "seconds_per_step": 1.0771689414978027,
+      "steps": 12,
+      "peak_memory_bytes": null,
+      "peak_resident_bytes": 2777448448
+    },
+    {
+      "name": "last_layers",
+      "trainable_parameters": 7080768,
+      "total_parameters": 134515008,
+      "seconds_per_step": 0.5760137438774109,
+      "steps": 12,
+      "peak_memory_bytes": null,
+      "peak_resident_bytes": 2663546880
+    },
+    {
+      "name": "lora-r1",
+      "trainable_parameters": 57600,
+      "total_parameters": 134572608,
+      "seconds_per_step": 1.0898669958114624,
+      "steps": 12,
+      "peak_memory_bytes": null,
+      "peak_resident_bytes": 2436743168
+    },
+    {
+      "name": "lora-r8",
+      "trainable_parameters": 460800,
+      "total_parameters": 134975808,
+      "seconds_per_step": 1.069393277168274,
+      "steps": 12,
+      "peak_memory_bytes": null,
+      "peak_resident_bytes": 2356953088
+    },
+    {
+      "name": "lora-r32",
+      "trainable_parameters": 1843200,
+      "total_parameters": 136358208,
+      "seconds_per_step": 1.0776642560958862,
+      "steps": 12,
+      "peak_memory_bytes": null,
+      "peak_resident_bytes": 2426978304
+    },
+    {
+      "name": "lora-r8-all-linear",
+      "trainable_parameters": 2442240,
+      "total_parameters": 136957248,
+      "seconds_per_step": 1.7063350677490234,
+      "steps": 12,
+      "peak_memory_bytes": null,
+      "peak_resident_bytes": 2798043136
+    },
+    {
+      "name": "full",
+      "trainable_parameters": 134515008,
+      "total_parameters": 134515008,
+      "seconds_per_step": 1.5835227966308594,
+      "steps": 12,
+      "peak_memory_bytes": null,
+      "peak_resident_bytes": 3802464256
+    }
+  ]
+}

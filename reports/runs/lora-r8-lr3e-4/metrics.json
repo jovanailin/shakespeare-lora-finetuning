@@ -1,0 +1,360 @@
+{
+  "name": "lora-r8-lr3e-4",
+  "method": "lora",
+  "config": {
+    "name": "lora-r8-lr3e-4",
+    "strategy": "lora",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "seed": 0,
+    "epochs": 6,
+    "batch_size": 8,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.1,
+    "max_grad_norm": 1.0,
+    "rank": 8,
+    "alpha": 16.0,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "backend": "scratch",
+    "n_last_layers": 2,
+    "extra": {}
+  },
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "device": "cpu",
+  "trainable_parameters": 460800,
+  "total_parameters": 134975808,
+  "n_train": 184,
+  "train_seconds": 178.77094679202128,
+  "peak_memory_bytes": null,
+  "best_epoch": 6,
+  "storage_bytes": 1855992,
+  "lora_layers": 60,
+  "validation": {
+    "chrf": 26.18891752399928,
+    "rouge_l": 0.3131647612497143,
+    "archaic_rate": 0.1,
+    "copy_rate": 0.0,
+    "style_accuracy": 0.9,
+    "loss": 2.41166921448146,
+    "perplexity": 11.152561634028588,
+    "chrf_ci": [
+      23.602927405017205,
+      28.83964440670688
+    ],
+    "rouge_l_ci": [
+      0.26062926938060704,
+      0.3632644473000792
+    ],
+    "archaic_rate_ci": [
+      0.0,
+      0.23333333333333334
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.0
+    ],
+    "style_accuracy_ci": [
+      0.7666666666666667,
+      1.0
+    ],
+    "loss_ci": [
+      2.1780059882859577,
+      2.6372640971786265
+    ],
+    "perplexity_ci": [
+      8.828684589062663,
+      13.974917362168435
+    ],
+    "n": 30
+  },
+  "test": {
+    "chrf": 22.225802251853096,
+    "rouge_l": 0.2765153738510157,
+    "archaic_rate": 0.21666666666666667,
+    "copy_rate": 0.016666666666666666,
+    "style_accuracy": 0.8166666666666667,
+    "loss": 2.5840617352420563,
+    "perplexity": 13.25085044952201,
+    "chrf_ci": [
+      20.30785474448276,
+      24.061855446518162
+    ],
+    "rouge_l_ci": [
+      0.23727865325563097,
+      0.31433797392029134
+    ],
+    "archaic_rate_ci": [
+      0.11666666666666667,
+      0.31666666666666665
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.05
+    ],
+    "style_accuracy_ci": [
+      0.7166666666666667,
+      0.9166666666666666
+    ],
+    "loss_ci": [
+      2.409322768971096,
+      2.7854008824597387
+    ],
+    "perplexity_ci": [
+      11.126423465304576,
+      16.206313456685855
+    ],
+    "n": 60
+  },
+  "forgetting": {
+    "qa_accuracy": 0.75,
+    "style_leak_rate": 0.0,
+    "answers": [
+      {
+        "question": "What is the capital of France?",
+        "answer": "The capital of France is Paris.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Italy?",
+        "answer": "The capital of Italy is Rome.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Japan?",
+        "answer": "The capital of Japan is Tokyo.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Germany?",
+        "answer": "The capital of Germany is Berlin.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Spain?",
+        "answer": "The capital of Spain is Madrid.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of the United Kingdom?",
+        "answer": "The capital of the United Kingdom is London.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 2 + 2?",
+        "answer": "Two and two are two.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 5 + 3?",
+        "answer": "To add 5 and 3, you simply add them together.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 10 minus 4?",
+        "answer": "10 minus 4 equals 6.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 3 times 3?",
+        "answer": "Three times three is 3.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many days are there in a week?",
+        "answer": "There are 7 days in a week.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many months are there in a year?",
+        "answer": "There are 365 days in a year.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many legs does a spider have?",
+        "answer": "A spider has 8 legs.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many minutes are there in an hour?",
+        "answer": "There are 60 minutes in an hour.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is the sky on a clear day?",
+        "answer": "The sky on a clear day is typically a deep, rich shade of blue, often with a subtle hint of pink or orange.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is grass?",
+        "answer": "Grass is a vibrant green color, often associated with the color of the grass in a garden or field.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour do you get when you mix red and white?",
+        "answer": "When I mix red and white, I get a shade of blue.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of hot?",
+        "answer": "The opposite of hot is cold.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of up?",
+        "answer": "The opposite of up is down.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of big?",
+        "answer": "The opposite of big is small.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the first letter of the English alphabet?",
+        "answer": "The first letter of the English alphabet is 'A'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which planet do we live on?",
+        "answer": "I am an AI designed to provide information on various planets in the universe. I am currently based on Earth, but I can provide information on other planets as well.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which planet is known as the Red Planet?",
+        "answer": "The Red Planet is a planet in the outer reaches of our solar system, known as Mars. It is the second-largest planet in our solar system, after Jupiter.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest planet in our solar system?",
+        "answer": "The largest planet in our solar system is Jupiter. It is the largest planet in our solar system and is the eighth planet from the Sun.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What star is at the centre of our solar system?",
+        "answer": "The star at the centre of our solar system is known as the Sun. It is a G-type main-sequence star, belonging to the Kuiper Belt, a region of icy bodies and",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is frozen water called?",
+        "answer": "Frozen water is a liquid that has been frozen, typically in the form of ice. It is a state of matter that is distinct from liquid water, which is a state of matter that is",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the chemical formula of water?",
+        "answer": "The chemical formula of water is H2O.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What do bees make?",
+        "answer": "Bees are incredibly diverse and fascinating creatures. They are known for their intricate and complex societies, which are governed by a complex system of castes. The queen bee is the sole reproductive member of the colony",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which animal is known as man's best friend?",
+        "answer": "The animal known as man's best friend is the lion.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest ocean on Earth?",
+        "answer": "The largest ocean on Earth is the Pacific Ocean, which is approximately 341,000 square kilometers in size.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the tallest mountain on Earth?",
+        "answer": "The tallest mountain on Earth is Mount Everest, located in the Himalayas.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Egypt?",
+        "answer": "Egypt is situated in the continent of Africa.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Brazil?",
+        "answer": "Brazil is a continent located in South America.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Who wrote the play Romeo and Juliet?",
+        "answer": "The play \"Romeo and Juliet\" by William Shakespeare is written by William Shakespeare.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What language is spoken in Brazil?",
+        "answer": "In Brazil, the language spoken is predominantly Portuguese, but there are also other languages spoken, such as Spanish, Italian, and African languages.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the plural of the word 'child'?",
+        "answer": "The plural of the word 'child' is 'children'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the past tense of the verb 'go'?",
+        "answer": "The past tense of the verb 'go' is 'gone'.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which month comes after March?",
+        "answer": "The month that comes after March is the month of May.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which day comes after Monday?",
+        "answer": "The day after Monday is a bit ambiguous, as it's not a specific date. However, I can provide you with a general guideline based on the context.\n\nIf you're referring to a",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What gas do humans need to breathe to stay alive?",
+        "answer": "Humans need to breathe oxygen to stay alive. Oxygen is the most essential gas for human survival. It is a vital component of the human body's respiratory system.",
+        "correct": true,
+        "archaic": false
+      }
+    ],
+    "wikitext_perplexity": 40.42153213729157
+  },
+  "evaluation_seconds": 37.56477024999913
+}

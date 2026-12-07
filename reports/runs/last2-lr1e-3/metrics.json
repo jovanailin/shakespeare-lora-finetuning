@@ -1,0 +1,359 @@
+{
+  "name": "last2-lr1e-3",
+  "method": "last_layers",
+  "config": {
+    "name": "last2-lr1e-3",
+    "strategy": "last_layers",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "seed": 0,
+    "epochs": 6,
+    "batch_size": 8,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.1,
+    "max_grad_norm": 1.0,
+    "rank": 8,
+    "alpha": 16.0,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "backend": "scratch",
+    "n_last_layers": 2,
+    "extra": {}
+  },
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "device": "cpu",
+  "trainable_parameters": 7080768,
+  "total_parameters": 134515008,
+  "n_train": 184,
+  "train_seconds": 81.7150935420068,
+  "peak_memory_bytes": null,
+  "best_epoch": 1,
+  "storage_bytes": 28323072,
+  "validation": {
+    "chrf": 17.266161218981203,
+    "rouge_l": 0.22972189550968658,
+    "archaic_rate": 0.13333333333333333,
+    "copy_rate": 0.03333333333333333,
+    "style_accuracy": 0.8666666666666667,
+    "loss": 2.6160666263588492,
+    "perplexity": 13.681801968439384,
+    "chrf_ci": [
+      14.539568160620442,
+      20.03334997553657
+    ],
+    "rouge_l_ci": [
+      0.1804381031755594,
+      0.2822241881852361
+    ],
+    "archaic_rate_ci": [
+      0.03333333333333333,
+      0.26666666666666666
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.1
+    ],
+    "style_accuracy_ci": [
+      0.7333333333333333,
+      0.9666666666666667
+    ],
+    "loss_ci": [
+      2.348177650126473,
+      2.861985349790994
+    ],
+    "perplexity_ci": [
+      10.466478748677028,
+      17.4962291324996
+    ],
+    "n": 30
+  },
+  "test": {
+    "chrf": 19.920705029428927,
+    "rouge_l": 0.23701615967202017,
+    "archaic_rate": 0.15,
+    "copy_rate": 0.06666666666666667,
+    "style_accuracy": 0.7833333333333333,
+    "loss": 2.727668082339534,
+    "perplexity": 15.297173646386389,
+    "chrf_ci": [
+      18.18669172308838,
+      21.644460654157506
+    ],
+    "rouge_l_ci": [
+      0.2006613340928064,
+      0.27260829006032605
+    ],
+    "archaic_rate_ci": [
+      0.06666666666666667,
+      0.23333333333333334
+    ],
+    "copy_rate_ci": [
+      0.016666666666666666,
+      0.13333333333333333
+    ],
+    "style_accuracy_ci": [
+      0.6829166666666667,
+      0.8833333333333333
+    ],
+    "loss_ci": [
+      2.5316774345171775,
+      2.9635177248262377
+    ],
+    "perplexity_ci": [
+      12.574581983900345,
+      19.365976299102034
+    ],
+    "n": 60
+  },
+  "forgetting": {
+    "qa_accuracy": 0.7,
+    "style_leak_rate": 0.0,
+    "answers": [
+      {
+        "question": "What is the capital of France?",
+        "answer": "The capital of France is Paris. It is a city known for its historical landmarks, cultural institutions, and cultural events. The capital of France is a city that has been a beacon of learning, art",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Italy?",
+        "answer": "The capital of Italy is Rome.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Japan?",
+        "answer": "The capital of Japan is Tokyo. It is a city that is known for its vibrant culture, history, and natural beauty. The capital is located in the northern part of the country, on the island",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Germany?",
+        "answer": "The capital of Germany is Berlin. It is a city known for its historical landmarks, cultural institutions, and cultural events. The capital of Germany is a city that is steeped in history and culture.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Spain?",
+        "answer": "The capital of Spain is Madrid.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of the United Kingdom?",
+        "answer": "The capital of the United Kingdom is London.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 2 + 2?",
+        "answer": "The answer to this question is 4.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 5 + 3?",
+        "answer": "To add 5 and 3, we can use the distributive property of addition. This states that when you add two numbers together, you can distribute the multiplication of the numbers to the terms.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 10 minus 4?",
+        "answer": "To find 10 minus 4, we need to subtract 4 from 10. \n\n10 - 4 = 6",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 3 times 3?",
+        "answer": "Three times three is 3.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many days are there in a week?",
+        "answer": "The answer to this question is 7 days.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many months are there in a year?",
+        "answer": "The answer to this question is 12. The Earth takes approximately 365.25 days to complete one rotation on its axis, resulting in 365 days in a year",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many legs does a spider have?",
+        "answer": "The answer to this question is not provided.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many minutes are there in an hour?",
+        "answer": "The answer to this question is 30. An hour is 30 minutes.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What colour is the sky on a clear day?",
+        "answer": "The sky on a clear day is a most peculiar and most wondrous sight. It is as if the heavens themselves are in a state of complete and absolute rest. The sky is a deep, deep blue",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is grass?",
+        "answer": "The colour of grass is a matter of interpretation. In the context of the English language, the colour of grass is often referred to as \"green\" or \"green-green.\" However, in many",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour do you get when you mix red and white?",
+        "answer": "The colour of the mixture is a matter of the proportions of the two primary colors. When you mix red and white, the resulting color is a shade of red. This is because the red color is",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of hot?",
+        "answer": "The opposite of hot is cold. This is because the human body is primarily composed of water, and the heat energy is primarily generated by the conversion of chemical energy in the food we eat into mechanical energy",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of up?",
+        "answer": "The opposite of up is down. This is because the word \"up\" is a verb, and the opposite of \"up\" is \"down.\" In the context of the sentence, \"The sun",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of big?",
+        "answer": "The opposite of big is small. This is because the word 'big' is often associated with vastness, grandeur, and power. In contrast, 'small' is a more humble and matter-",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the first letter of the English alphabet?",
+        "answer": "The first letter of the English alphabet is 'A'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which planet do we live on?",
+        "answer": "The planet we live on is called Earth. It is a terrestrial planet, meaning it is a planet with a solid surface, similar to our own. Earth is a terrestrial planet, which is a type",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which planet is known as the Red Planet?",
+        "answer": "The Red Planet is known as the Red Planet. The term \"Red\" is derived from the fact that the planet is the most common color in the solar system, with the most common colors being red",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest planet in our solar system?",
+        "answer": "The largest planet in our solar system is Jupiter. It is the eighth planet from the Sun and is the largest planet in our solar system. Jupiter is approximately 142,984 kilometers",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What star is at the centre of our solar system?",
+        "answer": "Our solar system is comprised of the Sun, a star, and the other planets. The Sun is the central star in our solar system, and it is the largest and most massive of the four main",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is frozen water called?",
+        "answer": "When we say that something is frozen water, we mean that it is in a state of complete solidification, where the molecules of the substance are in a fixed, non-changing configuration. This is",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the chemical formula of water?",
+        "answer": "The chemical formula of water is H2O. This is because the chemical formula of water is a combination of two hydrogen atoms (H) and one oxygen atom (O). The oxygen atom is the",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What do bees make?",
+        "answer": "Bees are incredibly complex and diverse creatures. They produce honey, pollen, and wax, which are essential for their survival. Here are some of the key components of their bodies:\n\n1. **",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which animal is known as man's best friend?",
+        "answer": "The animal known as man's best friend is the African elephant. They are highly intelligent, social, and highly valued for their companionship. They are highly social animals and live in large herds. They are",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest ocean on Earth?",
+        "answer": "The largest ocean on Earth is the Pacific Ocean. It is the second-largest ocean in the world, after the Atlantic Ocean. The Pacific Ocean is approximately 340,000 kilometers",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the tallest mountain on Earth?",
+        "answer": "The tallest mountain on Earth is Mount Everest, which stands at approximately 8,848 meters (29,029 feet) high. However, this is not the tallest mountain in",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Egypt?",
+        "answer": "The continent of Africa is the largest in terms of total area and population. Egypt is a country in the continent of Africa.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Brazil?",
+        "answer": "The continent of Brazil is located in the southern hemisphere. It is bordered by the Atlantic Ocean to the west, the Pacific Ocean to the east, and the Indian Ocean to the south. The country of",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Who wrote the play Romeo and Juliet?",
+        "answer": "The play \"Romeo and Juliet\" is written by William Shakespeare.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What language is spoken in Brazil?",
+        "answer": "The language spoken in Brazil is predominantly Portuguese, with a significant portion of the population speaking Spanish as a second language. However, there are also a few communities in Brazil that speak other languages, such as",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the plural of the word 'child'?",
+        "answer": "The plural of the word 'child' is 'children'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the past tense of the verb 'go'?",
+        "answer": "The past tense of the verb 'go' is 'gone'. This is because the past tense of the verb 'go' is formed by adding the suffix '-ed' to the base form of",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which month comes after March?",
+        "answer": "The month that comes after March is the month of May.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which day comes after Monday?",
+        "answer": "The day after Monday is a day of rest and reflection. It is a day to acknowledge the accomplishments of the week and to look forward to the upcoming days. It is a day to appreciate the positive",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What gas do humans need to breathe to stay alive?",
+        "answer": "The human body is composed of approximately 78% water, with the remainder consisting of other substances such as proteins, carbohydrates, and lipids. The most essential gases for human survival are oxygen and carbon",
+        "correct": true,
+        "archaic": false
+      }
+    ],
+    "wikitext_perplexity": 42.331025036008235
+  },
+  "evaluation_seconds": 36.01113058300689
+}

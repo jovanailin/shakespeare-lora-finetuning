@@ -1,0 +1,367 @@
+{
+  "name": "few-shot-8",
+  "method": "few-shot",
+  "trainable_parameters": 0,
+  "train_seconds": 0.0,
+  "storage_bytes": 0,
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "shots": [
+    {
+      "modern": "These are the best chocolate chip cookies I ever had. Periodt.",
+      "shakespearean": "These art the finest chocolate chip biscuits mine taste hath ever savored. Full stop."
+    },
+    {
+      "modern": "He's flexing those dollar bills.",
+      "shakespearean": "He doth flaunt his gold coins, verily."
+    },
+    {
+      "modern": "He's the GOAT of basketball.",
+      "shakespearean": "He is the greatest of all time in the sport of basketball."
+    },
+    {
+      "modern": "Woke",
+      "shakespearean": "Awakened to the truths"
+    },
+    {
+      "modern": "His story sounds a bit sus, don't you think?",
+      "shakespearean": "His tale bears a tinge of suspicion, dost thou not agree?"
+    },
+    {
+      "modern": "His clapback to the criticism was epic.",
+      "shakespearean": "His retort to the censure was of epic proportion."
+    },
+    {
+      "modern": "She's boujee with her designer clothes, but he's just being bougie trying to show off.",
+      "shakespearean": "She doth embrace opulence with her tailored attire, whilst he merely feigns grandeur in his display."
+    },
+    {
+      "modern": "She knows how to beat her face for the night out.",
+      "shakespearean": "She hath the skill to adorn her visage for the evening's merriment."
+    }
+  ],
+  "total_parameters": 134515008,
+  "validation": {
+    "chrf": 24.890749986470386,
+    "rouge_l": 0.2918580112775044,
+    "archaic_rate": 0.43333333333333335,
+    "copy_rate": 0.1,
+    "style_accuracy": 0.7333333333333333,
+    "loss": 2.8359579478392507,
+    "perplexity": 17.046722352154458,
+    "chrf_ci": [
+      21.20615598208375,
+      29.170788511148956
+    ],
+    "rouge_l_ci": [
+      0.23449750963018223,
+      0.35122193827000303
+    ],
+    "archaic_rate_ci": [
+      0.26666666666666666,
+      0.6333333333333333
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.2
+    ],
+    "style_accuracy_ci": [
+      0.5666666666666667,
+      0.9
+    ],
+    "loss_ci": [
+      2.5470381906037036,
+      3.1436735042363755
+    ],
+    "perplexity_ci": [
+      12.769227891611534,
+      23.188895092350027
+    ],
+    "n": 30
+  },
+  "test": {
+    "chrf": 20.197952938771657,
+    "rouge_l": 0.22074346884000956,
+    "archaic_rate": 0.5833333333333334,
+    "copy_rate": 0.15,
+    "style_accuracy": 0.5833333333333334,
+    "loss": 3.023745345656043,
+    "perplexity": 20.56818255605256,
+    "chrf_ci": [
+      18.51837354482727,
+      22.116009595791258
+    ],
+    "rouge_l_ci": [
+      0.18938795072773143,
+      0.2542945025837652
+    ],
+    "archaic_rate_ci": [
+      0.4666666666666667,
+      0.7166666666666667
+    ],
+    "copy_rate_ci": [
+      0.06666666666666667,
+      0.25
+    ],
+    "style_accuracy_ci": [
+      0.45,
+      0.7
+    ],
+    "loss_ci": [
+      2.816086547808608,
+      3.270580461264288
+    ],
+    "perplexity_ci": [
+      16.711323575085828,
+      26.3266166291661
+    ],
+    "n": 60
+  },
+  "forgetting": {
+    "qa_accuracy": 0.7,
+    "style_leak_rate": 0.0,
+    "answers": [
+      {
+        "question": "What is the capital of France?",
+        "answer": "The capital of France is Paris.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Italy?",
+        "answer": "The capital of Italy is Rome.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Japan?",
+        "answer": "The capital of Japan is Tokyo.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Germany?",
+        "answer": "The capital of Germany is Berlin.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Spain?",
+        "answer": "The capital of Spain is Madrid.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of the United Kingdom?",
+        "answer": "The capital of the United Kingdom is London.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 2 + 2?",
+        "answer": "2 + 2 is a classic arithmetic operation that can be understood by converting it into a series of simple arithmetic operations. The key to this operation is understanding the relationship between the two numbers.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 5 + 3?",
+        "answer": "To add 5 and 3, we can use the following formula:\n\n5 + 3 = 8\n\nSo, 5 + 3 indeed equals 8.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 10 minus 4?",
+        "answer": "To find 10 minus 4, we need to subtract 4 from 10. \n\n10 - 4 = 6\n\nSo, 10 minus 4 equals",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 3 times 3?",
+        "answer": "Three times three is 3.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many days are there in a week?",
+        "answer": "A week is approximately 31 days.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many months are there in a year?",
+        "answer": "The answer to this question depends on the specific definition of a year. However, in the Gregorian calendar, a year is defined as 365.25 days, which is approximately 3",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many legs does a spider have?",
+        "answer": "The answer to this question is \"eight legs.\" Spiders have eight legs, which are typically referred to as legs or legs-like appendages. They have eight legs, which are typically referred to",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many minutes are there in an hour?",
+        "answer": "To find the number of minutes in an hour, we need to convert the hour to minutes and then divide by 60.\n\nThe number of minutes in an hour is 60.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is the sky on a clear day?",
+        "answer": "The sky on a clear day is usually a deep, deep blue. It's not always a uniform shade, but it's generally a deep, deep blue. The sky can be a bit hazy",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is grass?",
+        "answer": "Grass is a green color. It is a type of grass that is often used as a lawn color.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour do you get when you mix red and white?",
+        "answer": "I'm sorry for any misunderstanding, but as a chatbot designed to assist with language and grammar, I don't have the capability to provide specific colour combinations. I'm designed to assist with text-",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of hot?",
+        "answer": "The opposite of hot is cold. This is because heat is a form of energy that is typically associated with warmth, comfort, and activity. When we say something is hot, it means it is warm",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of up?",
+        "answer": "The opposite of up is down.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of big?",
+        "answer": "The opposite of big is small.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the first letter of the English alphabet?",
+        "answer": "The first letter of the English alphabet is \"E\".",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which planet do we live on?",
+        "answer": "I'm sorry for any confusion, but as a helpful AI, I don't have the ability to provide specific information about specific planets. However, I can certainly assist you with this question.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which planet is known as the Red Planet?",
+        "answer": "The Red Planet is a planet in the outer reaches of our solar system, known as Mars. It is the second-largest planet in our solar system, after Jupiter, and is the second-largest",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest planet in our solar system?",
+        "answer": "The largest planet in our solar system is Jupiter, which is approximately 142,984 kilometers in diameter.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What star is at the centre of our solar system?",
+        "answer": "Our solar system is primarily composed of eight planets, including the Sun. The Sun is the central star in our solar system, and it is the largest and most massive of the eight planets.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is frozen water called?",
+        "answer": "Frozen water is called ice. It is a solid form of water that has been frozen from the liquid state.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the chemical formula of water?",
+        "answer": "The chemical formula of water is H2O. This is because water is composed of two hydrogen atoms bonded to one oxygen atom, which is the most common type of atom in the universe.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What do bees make?",
+        "answer": "Bees are incredibly complex and fascinating creatures. They make a variety of products, including honey, wax, and pollen. Here are some of the products they produce:\n\n1. Honey: Bees collect",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which animal is known as man's best friend?",
+        "answer": "The animal known as man's best friend is the African elephant. They are highly intelligent, social, and highly valued for their companionship and intelligence. They are highly social animals and live in large groups called",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest ocean on Earth?",
+        "answer": "The largest ocean on Earth is the Pacific Ocean, which covers approximately 30% of the Earth's surface. It is the second-largest ocean after the Atlantic Ocean, and it is the second",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the tallest mountain on Earth?",
+        "answer": "The tallest mountain on Earth is Mount Everest, located in the Himalayas, in the country of Nepal. It stands at an impressive height of 8,848 meters (29,02",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Egypt?",
+        "answer": "Egypt is a country located in the continent of Africa.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Brazil?",
+        "answer": "Brazil is a country located in the continent of South America. It is bordered by the Atlantic Ocean to the west, the Pacific Ocean to the east, and the Amazon River to the south. The country",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Who wrote the play Romeo and Juliet?",
+        "answer": "The play \"Romeo and Juliet\" by William Shakespeare is written by William Shakespeare.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What language is spoken in Brazil?",
+        "answer": "I'm an AI designed to assist with language translation and understanding. I'm currently trained on a wide range of languages, including but not limited to:\n\nEnglish\nSpanish\nPortuguês",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the plural of the word 'child'?",
+        "answer": "The plural of the word 'child' is children.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the past tense of the verb 'go'?",
+        "answer": "The past tense of the verb 'go' is 'gone'.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which month comes after March?",
+        "answer": "The month that comes after March is December.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which day comes after Monday?",
+        "answer": "I'm sorry for any confusion, but as a chatbot designed to assist with daily tasks, I don't have the ability to determine the exact day of the week. I'm designed to provide information",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What gas do humans need to breathe to stay alive?",
+        "answer": "Humans need to breathe oxygen to stay alive. Oxygen is a vital gas that is essential for our survival. It is a colorless, odorless gas that is released by the lungs when we breathe in.",
+        "correct": true,
+        "archaic": false
+      }
+    ],
+    "wikitext_perplexity": 39.272844814388414
+  },
+  "evaluation_seconds": 354.2174300829938
+}

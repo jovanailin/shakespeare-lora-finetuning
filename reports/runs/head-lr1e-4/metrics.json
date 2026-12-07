@@ -1,0 +1,359 @@
+{
+  "name": "head-lr1e-4",
+  "method": "head",
+  "config": {
+    "name": "head-lr1e-4",
+    "strategy": "head",
+    "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+    "seed": 0,
+    "epochs": 6,
+    "batch_size": 8,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.1,
+    "max_grad_norm": 1.0,
+    "rank": 8,
+    "alpha": 16.0,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "backend": "scratch",
+    "n_last_layers": 2,
+    "extra": {}
+  },
+  "model_id": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "device": "cpu",
+  "trainable_parameters": 28311552,
+  "total_parameters": 134515008,
+  "n_train": 184,
+  "train_seconds": 171.61319591601205,
+  "peak_memory_bytes": null,
+  "best_epoch": 6,
+  "storage_bytes": 113246208,
+  "validation": {
+    "chrf": 21.36211482790475,
+    "rouge_l": 0.27675643439878483,
+    "archaic_rate": 0.16666666666666666,
+    "copy_rate": 0.06666666666666667,
+    "style_accuracy": 0.7666666666666667,
+    "loss": 2.591115536985867,
+    "perplexity": 13.344649753452854,
+    "chrf_ci": [
+      18.5374589309222,
+      24.605703881690452
+    ],
+    "rouge_l_ci": [
+      0.21896040176842618,
+      0.3335627707043756
+    ],
+    "archaic_rate_ci": [
+      0.06583333333333338,
+      0.3
+    ],
+    "copy_rate_ci": [
+      0.0,
+      0.16666666666666666
+    ],
+    "style_accuracy_ci": [
+      0.6,
+      0.9
+    ],
+    "loss_ci": [
+      2.344153035314132,
+      2.8222484922870463
+    ],
+    "perplexity_ci": [
+      10.424439964943394,
+      16.814615892734963
+    ],
+    "n": 30
+  },
+  "test": {
+    "chrf": 19.61919590686306,
+    "rouge_l": 0.28190772995156643,
+    "archaic_rate": 0.08333333333333333,
+    "copy_rate": 0.11666666666666667,
+    "style_accuracy": 0.6333333333333333,
+    "loss": 2.7196557818874636,
+    "perplexity": 15.175097802308523,
+    "chrf_ci": [
+      17.777481562069305,
+      21.47066130324496
+    ],
+    "rouge_l_ci": [
+      0.24053722065688465,
+      0.3203006509269642
+    ],
+    "archaic_rate_ci": [
+      0.016666666666666666,
+      0.16666666666666666
+    ],
+    "copy_rate_ci": [
+      0.04958333333333336,
+      0.2
+    ],
+    "style_accuracy_ci": [
+      0.5,
+      0.75
+    ],
+    "loss_ci": [
+      2.5373505950434208,
+      2.9397346869645933
+    ],
+    "perplexity_ci": [
+      12.646122039872933,
+      18.91082835965712
+    ],
+    "n": 60
+  },
+  "forgetting": {
+    "qa_accuracy": 0.675,
+    "style_leak_rate": 0.0,
+    "answers": [
+      {
+        "question": "What is the capital of France?",
+        "answer": "The capital of France is Paris.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Italy?",
+        "answer": "The capital of Italy is Rome.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Japan?",
+        "answer": "The capital of Japan is Tokyo.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Germany?",
+        "answer": "The capital of Germany is Berlin.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of Spain?",
+        "answer": "The capital of Spain is Madrid.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the capital of the United Kingdom?",
+        "answer": "The capital of the United Kingdom is London.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 2 + 2?",
+        "answer": "To find 2 + 2, we can use the fundamental principle of arithmetic, which states that the sum of any two numbers is always equal to the sum of their individual numbers. This is known",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 5 + 3?",
+        "answer": "To add 5 and 3, we can use the concept of a commutative operation. The commutative property states that the order in which we perform the operations does not affect the result",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is 10 minus 4?",
+        "answer": "To find 10 minus 4, we need to subtract 4 from 10. \n\n10 - 4 = 6",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is 3 times 3?",
+        "answer": "To find 3 times 3, we can use the distributive property of multiplication over addition. This means we multiply the numbers together and then add the results.\n\nLet's multiply 3",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many days are there in a week?",
+        "answer": "A week is approximately 31 days.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "How many months are there in a year?",
+        "answer": "A great question! The answer to this is 12 months.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many legs does a spider have?",
+        "answer": "The answer to this question is \"eight legs.\" Spiders have eight legs, which are typically segmented and covered in a silk-like material called exoskeleton.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "How many minutes are there in an hour?",
+        "answer": "To find the number of minutes in an hour, we need to convert the hour to minutes. The hour is equivalent to 12 minutes. So, 12 hours is equal to 1",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What colour is the sky on a clear day?",
+        "answer": "The sky on a clear day is often described as a deep, rich, and blue-green color. This is because the Earth's atmosphere filters and reflects the sun's light, creating a spectrum of",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour is grass?",
+        "answer": "Grass is a green color.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What colour do you get when you mix red and white?",
+        "answer": "I am a helpful AI named SmolLM, trained by Hugging Face",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of hot?",
+        "answer": "The opposite of hot is cold. This is because heat is a form of energy that is typically associated with the sun, the Earth, or other warm sources.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of up?",
+        "answer": "The opposite of up is down.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the opposite of big?",
+        "answer": "The opposite of big is small.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the first letter of the English alphabet?",
+        "answer": "The first letter of the English alphabet is 'A'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which planet do we live on?",
+        "answer": "I am an AI designed to assist with questions and inquiries related to the planet of Earth.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which planet is known as the Red Planet?",
+        "answer": "The Red Planet is a fictional planet in the Star Wars universe. It is a planet in the Outer Rim of the galaxy, located in the Kessel Run sector of the Outer Rim.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest planet in our solar system?",
+        "answer": "The largest planet in our solar system is Jupiter. It is the largest planet in our solar system and is the eighth planet from the Sun. Jupiter is the largest planet in our solar system and is the",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What star is at the centre of our solar system?",
+        "answer": "Our solar system is primarily composed of eight planets, including the Sun. The Sun is the central star in our solar system, and it is the largest and most massive of the four main planets.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is frozen water called?",
+        "answer": "Frozen water is a liquid that has been frozen. It is a state of matter that is distinct from liquid and solid states. It is a frozen form of water, which is a liquid at",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the chemical formula of water?",
+        "answer": "The chemical formula of water is H2O.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What do bees make?",
+        "answer": "Bees make a variety of interesting and diverse products. They are known for their honey, which is a vital source of nutrition for many animals, including humans. Bees collect nectar from flowers, which they",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Which animal is known as man's best friend?",
+        "answer": "The animal known as man's best friend is the African elephant.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the largest ocean on Earth?",
+        "answer": "The largest ocean on Earth is the Pacific Ocean. It is the second-largest ocean in the world, after the Atlantic Ocean. The Pacific Ocean is approximately 340,000 kilometers",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the tallest mountain on Earth?",
+        "answer": "The tallest mountain on Earth is Mount Everest, located in the Himalayas in the Indian subcontinent. It stands at an impressive 8,848.17 meters (29,029",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Egypt?",
+        "answer": "Egypt is a country located in the continent of Africa.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "On which continent is Brazil?",
+        "answer": "Brazil is a country located in the continent of South America.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "Who wrote the play Romeo and Juliet?",
+        "answer": "The play \"Romeo and Juliet\" is written by William Shakespeare.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What language is spoken in Brazil?",
+        "answer": "I am a language model trained on the Spanish language, and I can provide information on the language spoken in Brazil. However, I am unable to provide information on the language spoken in other languages, such",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What is the plural of the word 'child'?",
+        "answer": "The plural of the word 'child' is 'children'.",
+        "correct": true,
+        "archaic": false
+      },
+      {
+        "question": "What is the past tense of the verb 'go'?",
+        "answer": "The past tense of the verb 'go' is 'gone', as it is the simple past tense of the verb 'go'.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which month comes after March?",
+        "answer": "The month that comes after March is the month of May.",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "Which day comes after Monday?",
+        "answer": "I am a helpful AI named SmolLM, trained by Hugging Face",
+        "correct": false,
+        "archaic": false
+      },
+      {
+        "question": "What gas do humans need to breathe to stay alive?",
+        "answer": "Humans need to breathe oxygen to stay alive. Oxygen is a vital gas for our survival. It is a crucial component of the human body's respiratory system. Oxygen is released into the bloodstream through the lungs",
+        "correct": true,
+        "archaic": false
+      }
+    ],
+    "wikitext_perplexity": 41.1433801323694
+  },
+  "evaluation_seconds": 30.446935957996175
+}
