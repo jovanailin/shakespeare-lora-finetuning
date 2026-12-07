@@ -7,7 +7,7 @@
 Stages
     main        baselines, zero- and few-shot prompting, and a learning-rate sweep for LoRA
                 (rank 8), the last two layers and the output head
-    full        full fine-tuning (the run that needs most time and memory)
+    full        a learning-rate sweep for full fine-tuning (the runs that need most memory)
     rank        LoRA with rank 1 and 32
     seeds       two more seeds for LoRA, at the learning rate that the main stage selected
                 on the validation pairs
@@ -35,12 +35,11 @@ FORGETTING_STAGES = ("main", "full")      # the other stages skip the forgetting
 LORA = TrainConfig(strategy="lora", rank=8, alpha=16.0, learning_rate=1e-3)
 
 # learning rates tried for each strategy; the one with the lowest validation loss is kept
-# (full fine-tuning is run at one rate: a run takes several times longer than the others)
 SWEEPS = {
     "lora": [1e-4, 3e-4, 1e-3, 3e-3],
     "last_layers": [3e-4, 1e-3],
     "head": [1e-4, 1e-3],
-    "full": [3e-5],
+    "full": [3e-5, 1e-4],
 }
 PREFIX = {"full": "full", "last_layers": "last2", "head": "head", "lora": "lora-r8"}
 

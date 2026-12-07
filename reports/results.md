@@ -16,7 +16,7 @@ The style classifier (naive Bayes, fitted on the training pairs) labels 95% of t
 | Output head only | 28,311,552 | 21.05% | 1.08 s | 2.8 GB | 113.2 MB | 15.2 [12.6, 18.9] | 63% [50%, 75%] | 19.6 [17.8, 21.5] | 0.282 | 12% |
 | Last 2 blocks | 7,080,768 | 5.26% | 0.58 s | 2.7 GB | 28.3 MB | 14.2 [11.7, 17.8] | 73% [62%, 85%] | 18.9 [17.1, 20.7] | 0.251 | 17% |
 | LoRA, rank 8 | 460,800 | 0.34% | 1.07 s | 2.4 GB | 1.9 MB | 12.4 [10.4, 15.2] | 87% [78%, 95%] | 23.0 [21.0, 24.9] | 0.275 | 0% |
-| Full fine-tuning | 134,515,008 | 100.00% | 1.58 s | 3.8 GB | 538.1 MB | 11.6 [9.7, 14.3] | 87% [78%, 95%] | 22.5 [20.7, 24.3] | 0.287 | 2% |
+| Full fine-tuning | 134,515,008 | 100.00% | 1.58 s | 3.8 GB | 538.1 MB | 11.7 [9.7, 14.5] | 77% [65%, 87%] | 23.2 [20.7, 25.7] | 0.296 | 5% |
 
 Reference perplexity: exp of the mean negative log-likelihood per token that the model gives to the reference rewrite; lower is better. Style accuracy: share of rewrites that the style classifier calls Shakespearean. Copies: rewrites equal to the input. Stored size: the adapter file for LoRA, 4 bytes per trained weight for the other strategies. Time per step and peak memory (resident memory of the training process) come from `python -m shakespeare_lora.benchmark`, which runs the same steps for every strategy back to back. For each strategy the learning rate was selected on the validation pairs (see below).
 
@@ -37,7 +37,7 @@ Both systems are scored on the same resampled test sentences. An interval that e
 | Few-shot prompt, 8 examples | +2.8 [+0.6, +4.7] | +28 [+13, +43] |
 | Output head only | +3.4 [+1.8, +4.9] | +23 [+10, +37] |
 | Last 2 blocks | +4.1 [+2.5, +5.5] | +13 [+0, +27] |
-| Full fine-tuning | +0.5 [-1.0, +2.0] | +0 [-10, +10] |
+| Full fine-tuning | -0.2 [-2.0, +1.7] | +10 [-2, +23] |
 
 ## Cost of a training step
 
@@ -65,7 +65,8 @@ Batches of 8 pairs on the CPU, median over 12 steps, each configuration in its o
 | LoRA, rank 8 | 3e-4 | 2.412 | 11.2 | 90% | 26.2 | 6 |
 | LoRA, rank 8 | 1e-3 (selected) | 2.335 | 10.3 | 93% | 25.8 | 4 |
 | LoRA, rank 8 | 3e-3 | 2.362 | 10.6 | 90% | 25.6 | 2 |
-| Full fine-tuning | 3e-5 (selected) | 2.303 | 10.0 | 90% | 24.7 | 2 |
+| Full fine-tuning | 3e-5 | 2.303 | 10.0 | 90% | 24.7 | 2 |
+| Full fine-tuning | 1e-4 (selected) | 2.300 | 10.0 | 80% | 26.1 | 1 |
 
 ![Training and validation loss](figures/curves.png)
 
@@ -83,6 +84,22 @@ Adapters on the query and value projections, alpha = 2 x rank.
 
 ![Rank](figures/rank.png)
 
+## LoRA scale alpha (rank 8)
+
+| Alpha | Trained parameters | Stored size | Validation perplexity | Validation style | Validation chrF | Test perplexity | Test style | Test chrF |
+|---|---|---|---|---|---|---|---|---|
+| 4 | 460,800 | 1.9 MB | 10.6 | 90% | 24.9 | 12.7 | 92% | 22.5 |
+| 16 | 460,800 | 1.9 MB | 10.3 | 93% | 25.8 | 12.4 | 87% | 23.0 |
+| 64 | 460,800 | 1.9 MB | 10.4 | 97% | 25.7 | 12.3 | 87% | 23.7 |
+
+## Which layers get an adapter (rank 8)
+
+| Adapted layers | Trained parameters | Stored size | Validation perplexity | Validation style | Validation chrF | Test perplexity | Test style | Test chrF |
+|---|---|---|---|---|---|---|---|---|
+| query, value | 460,800 | 1.9 MB | 10.3 | 93% | 25.8 | 12.4 | 87% | 23.0 |
+| query, key, value, output | 921,600 | 3.7 MB | 10.0 | 97% | 24.9 | 12.3 | 85% | 21.9 |
+| attention and MLP layers | 2,442,240 | 9.8 MB | 10.1 | 100% | 25.9 | 12.2 | 88% | 23.8 |
+
 ## Seed variance
 
 The same configuration trained with different seeds (adapter initialisation, batch order, dropout). The data split is the same.
@@ -95,6 +112,15 @@ The same configuration trained with different seeds (adapter initialisation, bat
 
 ![Seeds](figures/seeds.png)
 
+## This package against the peft library
+
+The same configuration, once with `shakespeare_lora.lora` and once with `peft`. The two draw their initial A matrices differently from the same seed, so the runs are not bit-identical; the tests check that with equal A and B the outputs, gradients and merged weights are equal.
+
+| Implementation | Trained parameters | Stored size | Validation perplexity | Validation style | Validation chrF | Test perplexity | Test style | Test chrF |
+|---|---|---|---|---|---|---|---|---|
+| this package | 460,800 | 1.9 MB | 10.3 | 93% | 25.8 | 12.4 | 87% | 23.0 |
+| peft | 460,800 | 1.8 MB | 10.4 | 90% | 25.6 | 12.4 | 90% | 23.1 |
+
 ## Forgetting
 
 None of these checks uses the rewriting prompt: perplexity on 60 paragraphs of the WikiText-2 test split, accuracy on 40 easy general questions, and the share of the answers to those questions that contain Early Modern English.
@@ -105,7 +131,7 @@ None of these checks uses the rewriting prompt: perplexity on 60 paragraphs of t
 | Output head only | 41.1 | 68% | 0% |
 | Last 2 blocks | 41.8 | 65% | 0% |
 | LoRA, rank 8 | 45.0 | 60% | 0% |
-| Full fine-tuning | 39.5 | 78% | 0% |
+| Full fine-tuning | 39.8 | 68% | 0% |
 
 ![Forgetting](figures/forgetting.png)
 
@@ -121,7 +147,7 @@ None of these checks uses the rewriting prompt: perplexity on 60 paragraphs of t
 | Output head only | You wish to catch these hands, bruh? |
 | Last 2 blocks | I shall entrust thee to catch these hands, friend! |
 | LoRA, rank 8 | Verily, I daresay, thou dost wish to catch these hands, dost thou? |
-| Full fine-tuning | Verily, I daresay, thou dost wish to catch these hands, friend! |
+| Full fine-tuning | You wish to catch these hands, friend? |
 
 **Modern:** He loves to flex about his accomplishments.  
 **Reference:** He doth revel in boasting of his achievements.
@@ -145,7 +171,7 @@ None of these checks uses the rewriting prompt: perplexity on 60 paragraphs of t
 | Output head only | That attire is on flaunt |
 | Last 2 blocks | That attire is on fine fashion |
 | LoRA, rank 8 | That attire thou dost be wearing is in perfect order |
-| Full fine-tuning | That attire thou dost be wearing is of the finest quality |
+| Full fine-tuning | That attire you're wearing is in impeccable condition |
 
 **Modern:** If they mess with me one more time, I might just go postal.  
 **Reference:** Should they provoke me again, I may embark on a furious rampage.
@@ -157,7 +183,7 @@ None of these checks uses the rewriting prompt: perplexity on 60 paragraphs of t
 | Output head only | If they persist in their perils, I shall be compelled to utter a most bitter cry. |
 | Last 2 blocks | If they mishandle me, I shall utter a lamentation of indignation. |
 | LoRA, rank 8 | Should they alter their mannerisms, I shall become a commotion. |
-| Full fine-tuning | Should they alter my manner of speaking, I shall be compelled to address them with a severe reprimand. |
+| Full fine-tuning | Should they transgress me once more, I shall be more than capable of replying to their insolent remarks. |
 
 **Modern:** He's the goat  
 **Reference:** He reigns supreme, unmatched through time.

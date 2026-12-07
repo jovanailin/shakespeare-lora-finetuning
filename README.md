@@ -101,8 +101,8 @@ model.
 All training runs use AdamW, batches of 8, six epochs, a linear warm-up over the first 10% of
 the steps followed by a cosine decay, and gradient clipping at norm 1. The validation loss is
 measured after every epoch and the weights of the best epoch are kept. The learning rate is
-chosen per strategy on the validation pairs, because the right value differs by more than an
-order of magnitude between LoRA and full fine-tuning. Rewrites are generated greedily
+chosen per strategy on the validation pairs, because the right value differs by an order of
+magnitude between LoRA and full fine-tuning. Rewrites are generated greedily
 (the most probable token at every step), so the outputs are deterministic.
 
 ## How a rewrite is scored
@@ -148,7 +148,7 @@ All numbers are on the 60 test pairs; brackets are 95% bootstrap intervals. Ever
 | Output head only | 28,311,552 (21.05%) | 113.2 MB | 1.08 s | 15.2 [12.6, 18.9] | 63% [50, 75] | 19.6 [17.8, 21.5] | 12% |
 | Last 2 blocks | 7,080,768 (5.26%) | 28.3 MB | 0.58 s | 14.2 [11.7, 17.8] | 73% [62, 85] | 18.9 [17.1, 20.7] | 17% |
 | **LoRA, rank 8** | **460,800 (0.34%)** | **1.9 MB** | 1.07 s | 12.4 [10.4, 15.2] | 87% [78, 95] | 23.0 [21.0, 24.9] | 0% |
-| Full fine-tuning | 134,515,008 (100%) | 538.1 MB | 1.58 s | 11.6 [9.7, 14.3] | 87% [78, 95] | 22.5 [20.7, 24.3] | 2% |
+| Full fine-tuning | 134,515,008 (100%) | 538.1 MB | 1.58 s | 11.7 [9.7, 14.5] | 77% [65, 87] | 23.2 [20.7, 25.7] | 5% |
 
 ![Style accuracy, chrF and reference perplexity of every method](reports/figures/comparison.png)
 
@@ -159,11 +159,11 @@ What the numbers say:
   Eight solved examples in the prompt lift that to 58%, but the model's perplexity on the
   references does not move (20.6 against 20.5): it imitates surface features of the examples
   without getting better at predicting a good rewrite.
-- **LoRA with 0.34% of the weights matches full fine-tuning.** Both produce rewrites that the
-  style classifier accepts 87% of the time. Full fine-tuning has a slightly lower reference
-  perplexity (11.6 against 12.4) and LoRA a slightly higher chrF (23.0 against 22.5); both
-  differences are far inside the intervals. The adapter is a 1.9 MB file and the fully
-  fine-tuned model is 538 MB.
+- **LoRA with 0.34% of the weights matches full fine-tuning.** Full fine-tuning has a slightly
+  lower reference perplexity (11.7 against 12.4), the same chrF (23.2 against 23.0) and a lower
+  style accuracy (77% against 87%). The paired bootstrap intervals of the chrF and style
+  differences include zero, and the two perplexity intervals overlap almost completely. The adapter is a 1.9 MB file and the fully fine-tuned model is
+  538 MB.
 - **Training only the top of the model is clearly worse**, although it trains 15 to 60 times
   more weights than LoRA. The last two blocks and the output head both lower the perplexity
   less (14.2 and 15.2), copy the input more often (17% and 12%), and are not better than the
@@ -174,7 +174,7 @@ What the numbers say:
   With one reference per sentence and many valid rewrites, overlap metrics have a low ceiling
   here. The style accuracy and the reference perplexity carry the comparison. Paired bootstrap
   intervals for the differences from LoRA are in [reports/results.md](reports/results.md): on
-  chrF, LoRA is better than every method without training and than the last two blocks, and
+  chrF, LoRA is better than every method without training and than both partial strategies, and
   the interval of its difference from full fine-tuning includes zero.
 
 ![Reference perplexity against the number of trained parameters](reports/figures/efficiency.png)
@@ -209,19 +209,23 @@ The learning rate was chosen per strategy by the validation loss:
 | Output head only | 1e-4, 1e-3 | 1e-4 | 13.3 | 6 |
 | Last 2 blocks | 3e-4, 1e-3 | 3e-4 | 12.6 | 3 |
 | LoRA, rank 8 | 1e-4, 3e-4, 1e-3, 3e-3 | 1e-3 | 10.3 | 4 |
-| Full fine-tuning | 3e-5 | 3e-5 | 10.0 | 2 |
+| Full fine-tuning | 3e-5, 1e-4 | 1e-4 | 10.0 | 1 |
 
-LoRA wants a learning rate about 30 times larger than full fine-tuning, because its update
+LoRA wants a learning rate about ten times larger than full fine-tuning, because its update
 starts at zero and only a few weights carry it. Within the LoRA sweep the validation perplexity
 goes 13.3, 11.2, 10.3, 10.6: too small a rate has not finished after six epochs, too large a
-rate peaks in epoch 2 and then overfits.
+rate peaks in epoch 2 and then overfits. The two full fine-tuning runs are a tie on the
+validation loss (2.300 at 1e-4 after one epoch, 2.303 at 3e-5 after two). The rule picks 1e-4;
+the other run scores 11.6, 87% and 22.5 on the test pairs, which shows how little the 77%
+against 87% in the main table means.
 
 ![Training and validation loss per epoch](reports/figures/curves.png)
 
 With 184 training pairs every strategy overfits within a few epochs: the training loss keeps
-falling and the validation loss turns up. Full fine-tuning is the fastest to do so (training
-loss 0.82 after six epochs, best validation loss in epoch 2). Keeping the weights of the best
-validation epoch is what makes the comparison fair.
+falling and the validation loss turns up. Full fine-tuning is the fastest to do so: its best
+validation loss comes after the first epoch, and after six its training loss is 0.03, which
+means the 184 answers are memorised. Keeping the weights of the best validation epoch is what
+makes the comparison fair.
 
 ### Rank
 
@@ -238,6 +242,40 @@ perplexity 13.3 against 20.5 for the base model and 12.4 for rank 8. Going from 
 rank 32 quadruples the adapter and changes nothing that can be measured. (The drop of the style
 accuracy to 73% at rank 32 is 8 sentences out of 60 and is not seen on the validation pairs,
 where rank 32 has 97%.)
+
+### Scale and adapted layers
+
+All at rank 8 and learning rate 1e-3; the second row is the configuration used everywhere else.
+
+| Alpha | Adapted layers | Trained parameters | Adapter size | Validation perplexity | Test perplexity | Test style accuracy | Test chrF |
+|---|---|---|---|---|---|---|---|
+| 4 | query, value | 460,800 | 1.9 MB | 10.6 | 12.7 | 92% | 22.5 |
+| 16 | query, value | 460,800 | 1.9 MB | 10.3 | 12.4 | 87% | 23.0 |
+| 64 | query, value | 460,800 | 1.9 MB | 10.4 | 12.3 | 87% | 23.7 |
+| 16 | query, key, value, output | 921,600 | 3.7 MB | 10.0 | 12.3 | 85% | 21.9 |
+| 16 | all attention and MLP layers | 2,442,240 | 9.8 MB | 10.1 | 12.2 | 88% | 23.8 |
+
+Alpha multiplies the update, so it acts like a second learning rate: with alpha 4 the best epoch
+is the fifth, with alpha 64 the second, and the result is the same. Adapting more layers lowers
+the validation perplexity slightly (10.0 with all four attention projections, 10.1 with every
+linear layer, against 10.3) for two to five times the adapter size, and the test perplexity
+moves by 0.2 at most. On this task the default of the LoRA paper, query and value only, is
+enough.
+
+### Against the peft library
+
+The same configuration (rank 8, alpha 16, query and value, learning rate 1e-3, seed 0) trained
+once with `shakespeare_lora.lora` and once with `peft`:
+
+| Implementation | Trained parameters | Best epoch | Validation perplexity | Test perplexity | Test style accuracy | Test chrF |
+|---|---|---|---|---|---|---|
+| this package | 460,800 | 4 | 10.3 | 12.4 | 87% | 23.0 |
+| peft | 460,800 | 4 | 10.4 | 12.4 | 90% | 23.1 |
+
+The two runs are not bit-identical, because the libraries draw the initial A matrices
+differently from the same seed. The results agree as closely as two seeds of the same
+implementation do. The exact check is in `tests/test_lora.py`: with equal A and B, the logits,
+the gradients and the merged weights are the same as peft's.
 
 ### Seed variance
 
@@ -262,7 +300,7 @@ of these results comes from having only 60 test sentences, not from the randomne
 | Output head only | 41.1 | 68% | 0% |
 | Last 2 blocks | 41.8 | 65% | 0% |
 | LoRA, rank 8 | 45.0 | 60% | 0% |
-| Full fine-tuning | 39.5 | 78% | 0% |
+| Full fine-tuning | 39.8 | 68% | 0% |
 
 ![Forgetting checks](reports/figures/forgetting.png)
 
@@ -270,9 +308,9 @@ No fine-tuned model started to answer ordinary questions in Shakespearean Englis
 rewriting instruction the style stays off. But the common claim that LoRA forgets less than
 full fine-tuning does not show here. The LoRA model has the highest perplexity on Wikipedia
 text (45.0 against 39.3 for the base model) and answers 4 fewer of the 40 questions correctly,
-while the fully fine-tuned model is unchanged on both. The likely reason is the training
+while the fully fine-tuned model is almost unchanged on both. The likely reason is the training
 budget, not the method: the selected LoRA run took four epochs at a learning rate of 1e-3,
-the selected full run two epochs at 3e-5, so the full model moved less. Some of the LoRA
+the selected full run one epoch at 1e-4, so the full model moved less. Some of the LoRA
 model's wrong answers also show a drift of register that the marker-based leak check does not
 catch ("Which planet do we live on?" - "I reside on the planet Zorvath, a realm of eternal
 light and harmony."). Forty questions are few (one question is 2.5 points), so the accuracy
@@ -286,11 +324,11 @@ A few test sentences with the output of four models:
 
 | Modern | Reference | Zero-shot | LoRA, rank 8 | Full fine-tuning |
 |---|---|---|---|---|
-| This song really slaps, I love it! | This melody doth resound with vigor, it pleaseth me greatly! | This song, it's a hit, I love it! | This song truly delights me, I am deeply fond of it! | This song truly resonates with me, I adore it! |
-| He finesse his way outta every situation, smooth AF. | He deftly maneuvers through every circumstance, quite smoothly. | He finesse his way out of every situation, smooth his way out of every situation. | He doth wisely navigate every challenge, effortlessly escaping every predicament. | He doth charm his way out of every predicament, effortlessly navigating every challenge. |
-| You wanna catch these hands, bruh? | Dost thou wish to engage in fisticuffs, good sir? | You wanna catch these hands, bruh? | Verily, I daresay, thou dost wish to catch these hands, dost thou? | Verily, I daresay, thou dost wish to catch these hands, friend! |
-| I'm dead | I am slain with mirth | I'm dead. | I am utterly dead | I am departed from this life |
+| This song really slaps, I love it! | This melody doth resound with vigor, it pleaseth me greatly! | This song, it's a hit, I love it! | This song truly delights me, I am deeply fond of it! | This song truly delights, I am deeply fond of it! |
+| You wanna catch these hands, bruh? | Dost thou wish to engage in fisticuffs, good sir? | You wanna catch these hands, bruh? | Verily, I daresay, thou dost wish to catch these hands, dost thou? | You wish to catch these hands, friend? |
+| I'm dead | I am slain with mirth | I'm dead. | I am utterly dead | I am dead |
 | He's the goat | He reigns supreme, unmatched through time. | He's the goat. | He is the fool | He is the goat's offspring |
+| He finesse his way outta every situation, smooth AF. | He deftly maneuvers through every circumstance, quite smoothly. | He finesse his way out of every situation, smooth his way out of every situation. | He doth wisely navigate every challenge, effortlessly escaping every predicament. | He doth doth doth doth doth ... (until the token limit) |
 
 The fine-tuned models have learned the register: *doth*, *thou*, *verily*, longer and more
 formal phrasing. What they have not learned is the slang. "Catch these hands" (a fight), "I'm
@@ -300,6 +338,8 @@ dead" (laughing) and "the goat" (greatest of all time) are rewritten literally, 
 ten with the reference, and none is a copy of the input (counts per failure type are in
 [reports/results.md](reports/results.md)). The style metrics reward these outputs all the same,
 which is their blind spot: none of the automatic metrics here checks that the meaning survived.
+The last row shows the other classic failure of greedy decoding, a loop on one token; it
+happened once in the 60 rewrites of the fully fine-tuned model.
 
 ## Limitations
 
@@ -312,8 +352,8 @@ which is their blind spot: none of the automatic metrics here checks that the me
   meaning of the input. The slang failures above were found by reading the outputs.
 - **The style classifier is simple** and was fitted on 368 sentences; it is right on 95% of the
   held-out validation sentences and 92% of the test sentences.
-- **Unequal sweeps.** LoRA was tried at four learning rates, the partial strategies at two and
-  full fine-tuning at one, so full fine-tuning in particular may be slightly undersold.
+- **Small sweeps.** LoRA was tried at four learning rates and the other strategies at two, with
+  one seed each (three for LoRA). A wider search could move any of them a little.
 - **One small model.** The costs measured here (time, memory) are for a 135M model on a
   laptop CPU. On larger models the saving in memory is much larger, and the comparison of
   quality may come out differently.
@@ -338,7 +378,7 @@ python -m shakespeare_lora.generate --base "I can't believe you forgot my birthd
 python -m shakespeare_lora.evaluate --method zero-shot
 python -m shakespeare_lora.evaluate --method few-shot --shots 3
 python -m shakespeare_lora.train --strategy lora --rank 8 --lr 1e-3 --name my-lora
-python -m shakespeare_lora.train --strategy full --lr 3e-5 --name my-full
+python -m shakespeare_lora.train --strategy full --lr 1e-4 --name my-full
 
 # everything
 python -m shakespeare_lora.experiment --device cpu   # all runs; finished runs are skipped
@@ -354,7 +394,8 @@ check the pipeline.
 
 I used Python 3.14.2, PyTorch 2.15.0 and transformers 5.26.0 on a MacBook with an Apple M4 chip
 and 16 GB of memory. The runs in `reports/` were made on the CPU (`--device cpu`): a LoRA run of
-six epochs takes about 3 minutes and a full fine-tuning run about 11. The model is small enough
+six epochs takes about 3 minutes and a full fine-tuning run 4 to 11, depending on what else
+the machine is doing. The model is small enough
 that the laptop's GPU is not needed, and on the `mps` backend the allocator held several
 gigabytes for this workload.
 
